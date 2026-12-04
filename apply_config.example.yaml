@@ -1,0 +1,22 @@
+# Copy to apply_config.yaml and provide your own details before running apply.py.
+login:
+  first_name: "Alex"
+  last_name: "Example"
+  phone_country_code: ""
+  phone_number: ""
+  address_line_1: ""
+  city: ""
+  province: ""
+  postal_code: ""
+  country: ""
+  linkedin_url: ""
+  website_url: ""
+
+resume_path: "resume.pdf"
+upload_resume_early: false
+cover_letter_path: ""
+previous_employers: []
+work_experience: []
+education: []
+skills: []
+qa: {}

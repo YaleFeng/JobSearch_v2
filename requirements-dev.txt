@@ -1,0 +1,7 @@
+# Complete development/test environment for the project-local .venv.
+# Install:  pip install -r requirements-dev.txt
+#           playwright install chromium
+-r requirements_apply.txt
+-r requirements_discovery.txt
+pytest>=8.0
+pytest-playwright>=0.8

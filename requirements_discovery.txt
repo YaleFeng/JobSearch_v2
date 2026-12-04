@@ -1,0 +1,10 @@
+beautifulsoup4>=4.12
+Flask>=3.1
+google-api-python-client>=2.0
+google-auth>=2.0
+google-auth-oauthlib>=1.0
+notion-client>=3.0
+openpyxl>=3.1
+pydantic>=2.8
+python-dotenv>=1.0
+requests>=2.31

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LinkedIn Job Review</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='review.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <p class="eyebrow">Local job screening</p>
+        <h1>LinkedIn Job Review</h1>
+        <p class="subtitle">Check Notion first. Score and save only when the URL is new.</p>
+      </header>
+
+      <form method="post" class="url-form" id="review-form">
+        <label for="url">LinkedIn job URL</label>
+        <div class="input-row">
+          <input id="url" name="url" type="url" required
+                 placeholder="https://www.linkedin.com/jobs/view/1234567890"
+                 value="{{ submitted_url }}">
+          <button type="submit" id="submit-button">Review job</button>
+        </div>
+        <p class="form-note" id="form-note">No application will be submitted.</p>
+      </form>
+
+      {% if error %}
+        <section class="message error">
+          <h2>Could not complete review</h2>
+          <p>{{ error }}</p>
+        </section>
+      {% endif %}
+
+      {% if result %}
+        <section class="result-header">
+          <div>
+            <span class="source">{{ "Existing Notion record" if result.source == "notion" else "Newly scored and saved" }}</span>
+            <h2>{{ result.title }}</h2>
+            <p>{{ result.company }}{% if result.location %} · {{ result.location }}{% endif %}</p>
+          </div>
+          <div class="decision {{ result.decision_class }}">
+            <strong>{{ result.decision }}</strong>
+            <span>{{ result.recommendation }}</span>
+          </div>
+        </section>
+
+        <section class="summary-grid">
+          <article><span>Fit Score</span><strong>{{ "%g"|format(result.score) }}/12</strong></article>
+          <article><span>Hard Gate</span><strong>{{ result.hard_gate }}</strong></article>
+          <article><span>Confidence</span><strong>{{ result.confidence }}</strong></article>
+          <article><span>Needs Review</span><strong>{{ "Yes" if result.needs_review else "No" }}</strong></article>
+          <article><span>Rubric</span><strong>{{ result.rubric_version }}</strong></article>
+        </section>
+
+        <section class="panel">
+          <h3>Six-dimension score</h3>
+          <div class="dimensions">
+            {% for key, label in dimension_labels.items() %}
+              {% if key in result.scores %}
+                <article class="dimension">
+                  <div class="dimension-head"><span>{{ label }}</span><strong>{{ "%g"|format(result.scores[key]) }}/2</strong></div>
+                  <div class="bar"><i style="width: {{ result.scores[key] * 50 }}%"></i></div>
+                  {% if result.dimension_evidence.get(key) %}<p>{{ result.dimension_evidence[key] }}</p>{% endif %}
+                </article>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3>Why fit</h3>
+          <p>{{ result.why_fit or "No explanation stored in this older Notion record." }}</p>
+        </section>
+
+        <section class="two-column">
+          <article class="panel">
+            <h3>Risk flags</h3>
+            {% if result.risk_flags %}
+              <ul>{% for flag in result.risk_flags %}<li>{{ flag }}</li>{% endfor %}</ul>
+            {% else %}<p>No material risk flags.</p>{% endif %}
+          </article>
+          <article class="panel">
+            <h3>Material requirements</h3>
+            {% if result.requirements %}
+              <ul class="requirements">
+                {% for item in result.requirements %}
+                  <li><strong>{{ item.severity }} · {{ item.candidate_assessment }}</strong><br>{{ item.requirement }}</li>
+                {% endfor %}
+              </ul>
+            {% else %}<p>Detailed requirements are shown for newly scored jobs only.</p>{% endif %}
+          </article>
+        </section>
+
+        <p class="job-link"><a href="{{ result.url }}" target="_blank" rel="noreferrer">Open LinkedIn posting ↗</a></p>
+      {% endif %}
+    </main>
+    <script>
+      document.getElementById("review-form").addEventListener("submit", () => {
+        document.getElementById("submit-button").disabled = true;
+        document.getElementById("submit-button").textContent = "Checking…";
+        document.getElementById("form-note").textContent = "Existing records return quickly. New scoring may take about a minute.";
+      });
+    </script>
+  </body>
+</html>

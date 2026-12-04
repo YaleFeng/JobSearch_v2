@@ -1,0 +1,12 @@
+# Copy to job_preferences.yaml and customize locally.
+#
+# A cap changes the final Recommendation without falsifying the six-dimension Fit Score.
+# Companies capped below Priority Apply are also excluded by apply.py, including older
+# Notion rows that were scored before the policy existed.
+employer_recommendation_caps:
+  "Example Employer": "Low Priority"
+
+# Notes are written to Risk Flags. Keep them short and do not include account identifiers,
+# email addresses, phone numbers, or other personal details.
+employer_policy_notes:
+  "Example Employer": "Known application-access issue; do not auto-apply."

@@ -1,0 +1,35 @@
+# Playwright persistent profile — holds live LinkedIn session cookies. NEVER commit.
+.pw-profile/
+
+# Cached last-submission field values (identity PII). NEVER commit.
+.last_submission_state.json
+.discovery_state.json
+
+# Candidate PII and resumes. Existing staged files must still be removed from the
+# Git index manually before any first commit; ignore rules do not unstage them.
+profile.txt
+job_apply.txt
+Resume*.pdf
+*:Zone.Identifier
+
+# Secrets / credentials
+.env
+apply_config.yaml
+job_preferences.yaml
+utils/credentials.json
+utils/token.json
+
+# Runtime artifacts
+screenshots/
+logs/
+.discovery.lock
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+llm-comparison*.json
+
+.venv-win/
+*.Identifier
+resume.pdf
+llm-validation.json
